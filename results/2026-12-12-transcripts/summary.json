@@ -1,0 +1,30 @@
+{
+  "files": 6,
+  "sessions": 4,
+  "subagents": 2,
+  "firstOn": "2026-10-22",
+  "lastOn": "2026-11-27",
+  "totalsCountedOnce": {
+    "userTurns": 179,
+    "assistantTurns": 1246,
+    "toolCalls": 1809,
+    "filesEdited": 79
+  },
+  "repeatedAcrossFiles": {
+    "userTurns": 5,
+    "assistantTurns": 34,
+    "toolCalls": 31
+  },
+  "userTurnsSentWhileWorking": 11,
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "cliVersions": [
+    "2.1.296",
+    "2.1.308",
+    "2.1.309",
+    "2.1.325",
+    "2.1.330"
+  ]
+}

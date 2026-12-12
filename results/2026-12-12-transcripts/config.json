@@ -1,0 +1,38 @@
+{
+  "ranOn": "2026-12-12",
+  "tool": "tools/index.cs",
+  "runtime": "11.0.1",
+  "source": "Claude Code transcripts of experiment #1, listed in docs/sources.md",
+  "files": [
+    {
+      "file": "S1",
+      "bytes": 1813874,
+      "lines": 330
+    },
+    {
+      "file": "S2",
+      "bytes": 13434439,
+      "lines": 3959
+    },
+    {
+      "file": "S2-A1",
+      "bytes": 167580,
+      "lines": 36
+    },
+    {
+      "file": "S3",
+      "bytes": 41125005,
+      "lines": 10825
+    },
+    {
+      "file": "S3-A1",
+      "bytes": 102379,
+      "lines": 22
+    },
+    {
+      "file": "S4",
+      "bytes": 4407,
+      "lines": 14
+    }
+  ]
+}

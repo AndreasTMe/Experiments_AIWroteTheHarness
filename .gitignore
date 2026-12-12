@@ -1,0 +1,25 @@
+# Local scratch output: anything that might hold transcript text stays here, never committed
+scratch/
+results/dev/
+*.jsonl
+
+# .NET build output
+bin/
+obj/
+artifacts/
+
+# Local secrets and overrides
+*.local.json
+.env
+.env.*
+secrets.json
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+
+# OS noise
+.DS_Store
+Thumbs.db

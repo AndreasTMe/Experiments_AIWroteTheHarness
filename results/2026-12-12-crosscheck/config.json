@@ -1,0 +1,11 @@
+{
+  "ranOn": "2026-12-12",
+  "method": "Done by Claude (Opus 5.5), the same tool that made most of the mistakes. The 17 commits were read line by line outside results/, along with #1's notes, its docs/defaults.md and README, and the website's version of the post.",
+  "harnessCommit": "2728e46",
+  "corrections": "results/2026-12-12-corrections",
+  "post": "\"Retries all the way down\", pubDate 2026-12-07. Not the older draft in #1's folder, which has a different title and text.",
+  "estimateMisses": "The numbered rows of the post's \"What I got wrong\", plus the earlier guess below them as row 6. 'harness' means the test setup behaved in a way the sum didn't allow for; 'estimate' means the sum or its inputs were wrong.",
+  "fixedIn": "The commit that holds the fix. 96b6847 is the baseline, with all the earlier history squashed into it.",
+  "seenIn": "A commit that shows the corrected result or the problem, but isn't the fix.",
+  "stallsAfterTheFault": "Every emulator run of faults A to C. From 2 s after the fault's removal, while more than 20 messages were waiting: messages completed per second, and the seconds in which none were."
+}
