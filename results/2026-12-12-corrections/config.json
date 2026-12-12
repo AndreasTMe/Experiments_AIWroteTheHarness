@@ -1,0 +1,13 @@
+{
+  "ranOn": "2026-12-12",
+  "method": "Read by Claude (Opus 5.5), the same tool that made most of the mistakes: every message I sent and every reply in S1, S2 and S3, with tool results looked up where the text left a question. S4 has no conversation. Each row is a summary; no transcript text is copied.",
+  "transcripts": "results/2026-12-12-transcripts",
+  "harnessCommit": "2728e46",
+  "counted": "Something that was wrong, whether in the code, a measurement, an estimate or the text, and that I or the agent corrected or pointed out. One row per mistake, dated when it was found.",
+  "notCounted": [
+    "Changes of mind, preferences and new requirements",
+    "Compile errors and editing slips the agent fixed before it reported the work",
+    "Differences nobody explained"
+  ],
+  "commit": "The commit in #1 that holds the fix. Blank when the fix was to text that isn't in that repo, when nothing was changed, or when the history doesn't show it. Everything up to the baseline was squashed into 96b6847, which is dated 2026-10-23, so its date can be earlier than the correction's."
+}
