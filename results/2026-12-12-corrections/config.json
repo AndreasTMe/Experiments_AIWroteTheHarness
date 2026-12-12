@@ -11,7 +11,7 @@
   ],
   "commit": "The commit in #1 that holds the fix. Blank when the fix was to text that isn't in that repo, when nothing was changed, or when the history doesn't show it. Everything up to the baseline was squashed into 96b6847, which is dated 2026-10-23, so its date can be earlier than the correction's.",
   "classification": {
-    "method": "Classified by Claude (Opus 5.5) after rereading the turns behind each row and the published post. Not reviewed by me yet.",
+    "method": "Classified by Claude (Opus 5.5) after rereading the turns behind each row. The numbers were checked against the website's version of the post (pubDate 2026-12-07), not the older draft in #1's folder. Not reviewed by me yet.",
     "kind": [
       "default assumed",
       "setting not applied",
@@ -30,7 +30,7 @@
     "oneCausePerRow": "Where several things helped, caught_by is the one that first showed something was wrong.",
     "found_by": "Who first pointed it out.",
     "whose": "Who made the mistake. 'me' covers my paper estimates and my plan for the post; the rest is AI, including text it drafted and behaviour of a tool it had taken for granted.",
-    "would_reach_post": "Whether a number in the published post would be different if nobody had caught it. 'Claim only' rows would have put a wrong sentence in the post, not a wrong number, so they count as no.",
+    "would_reach_post": "Whether a number in the published post would be different if nobody had caught it. 'Claim only' rows would have put a wrong sentence in the post, not a wrong number, so they count as no. 'Draft only' numbers were wrong in the draft and cut before publishing.",
     "published": "The number in the post. 'Result' is a measurement; 'Estimate' is in the paper predictions."
   }
 }

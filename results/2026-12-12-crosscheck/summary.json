@@ -1,0 +1,386 @@
+{
+  "corrections": 42,
+  "fixedInACommit": 13,
+  "fixedByCommit": {
+    "96b6847": 12,
+    "e5c7ed0": 1
+  },
+  "seenInACommitOnly": 8,
+  "noCommit": 21,
+  "estimateMisses": [
+    {
+      "n": 1,
+      "estimate": "4 to 6 rows for the held message in fault A",
+      "measured": "9",
+      "cause": "harness",
+      "corrections": [
+        "C13"
+      ],
+      "why": "Each failed connection to localhost took about 4 s on Windows, so the chains ran for about 82 s instead of 57 s and more of them outlived the outage."
+    },
+    {
+      "n": 2,
+      "estimate": "the breaker doesn't trip in fault C",
+      "measured": "it tripped, 119 dead letters",
+      "cause": "estimate",
+      "corrections": [
+        "C24"
+      ],
+      "why": "It left out the traffic from just before the fault, which already met the minimum of 100 requests."
+    },
+    {
+      "n": 3,
+      "estimate": "1 to 2 minutes of recovery after a 2-minute outage",
+      "measured": "30.9 s on the emulator, 144 s and 143.2 s on a real namespace",
+      "cause": "estimate on the emulator, unexplained on the real namespace",
+      "corrections": [
+        "C33"
+      ],
+      "why": "It follows from the drain rate in row 5. With the emulator's measured rate the same sum gives about 31 s."
+    },
+    {
+      "n": 4,
+      "estimate": "recovery with the fixes about the same as with the defaults",
+      "measured": "about the same in faults A and B with 3 + 4 + 6; 149 to 156 s against 1 s in fault D",
+      "cause": "estimate",
+      "corrections": [
+        "C22",
+        "C32"
+      ],
+      "why": "It assumed one message at a time, but fault D needs 32. The 1 s also counts dead-lettered messages as recovered."
+    },
+    {
+      "n": 5,
+      "estimate": "a healthy drain rate of 20 to 50 messages/s",
+      "measured": "48 to 49/s on the emulator, 10 to 11/s on a real namespace",
+      "cause": "estimate on the emulator, unexplained on the real namespace",
+      "corrections": [
+        "C33"
+      ],
+      "why": "It was a guess. Nobody measured why the real namespace is slower."
+    },
+    {
+      "n": 6,
+      "estimate": "a longer outage dead-letters everything that arrived during it (from the first plan)",
+      "measured": "1 dead letter after 5 minutes, 4 after 20",
+      "cause": "estimate",
+      "corrections": [],
+      "why": "Only the held message is redelivered. The rest wait, and their delivery count stays the same. Changed when the estimates were written, but not in the list."
+    }
+  ],
+  "notMatched": [
+    {
+      "where": "#1's notes and the draft in its folder",
+      "type": "wrong explanation",
+      "status": "new, found in this cross-check",
+      "what": "They say recovery with the tuned breaker alone took three times longer (89.9 s and 99.9 s against 30.9 s) because each fast failure uses up 10 deliveries. No delivery failed after the fault was removed. The Worker kept stopping for seconds at a time instead, and so did every other emulator run with 78 or more dead letters, and no run with 4 or fewer. The Runner peeks the dead-letter queue every second, and peeking the main queue slowed the Worker before (C20), so it's the likely cause, but no run tests it. The website's version of the post doesn't give this explanation."
+    },
+    {
+      "where": "the post, row 6 above",
+      "type": "estimate",
+      "status": "not in the list",
+      "what": "The first plan expected a long outage to dead-letter everything that arrived during it."
+    },
+    {
+      "where": "the post, rows 3 and 5 above",
+      "type": "estimate",
+      "status": "not in the list",
+      "what": "The guessed drain rate, and the recovery time worked out from it. C33 covers only the gap between the emulator and the real namespace."
+    },
+    {
+      "where": "docs/defaults.md",
+      "type": "out of date",
+      "status": "not in the list",
+      "what": "It still says the emulator was never compared with a real namespace. Six runs on 2026-10-31 did that."
+    },
+    {
+      "where": "#1's notes",
+      "type": "fix not carried over",
+      "status": "covered by C37",
+      "what": "They still say all 13 of fault B's inserts landed after their caller had gone. It was 12."
+    },
+    {
+      "where": "#1's notes",
+      "type": "fix not carried over",
+      "status": "covered by C42",
+      "what": "They still say duplicates are unchanged with delayed redelivery. In the longest outages they go from 7 to 8."
+    }
+  ],
+  "unexplained": [
+    "Fault B: toxiproxy counted 24 connections where the API counted 23, in 1 of 5 runs.",
+    "Fault C sent 1,796 and 1,768 of 1,800 messages in configurations 2a and 2b. These are the two runs with the most dead letters, 205 and 233, so the stalls above may explain it.",
+    "Fault C has no recovery time in configuration 2b, because the backlog never stayed at the 0 it had before the fault. It also has the most dead letters.",
+    "Why the real namespace drains at 10 to 11 messages/s against about 49 on the emulator.",
+    "Why the breaker stayed open for about 4 s in fault D's emulator rehearsal and 40 s or more on the real namespace.",
+    "Why 10 EF retries remain in fault B with cancellation passed down.",
+    "An early fault A run had 1,802 distinct messages for 1,801 sent. Its results were deleted."
+  ],
+  "stallsAfterTheFault": {
+    "runs": {
+      "upTo4DeadLetters": 26,
+      "78DeadLettersOrMore": 6
+    },
+    "completedPerSecond": {
+      "upTo4DeadLetters": [
+        44.4,
+        50.3
+      ],
+      "78DeadLettersOrMore": [
+        12.2,
+        25.3
+      ]
+    },
+    "secondsWithNoCompletion": {
+      "upTo4DeadLetters": [
+        0,
+        0
+      ],
+      "78DeadLettersOrMore": [
+        18,
+        64
+      ]
+    },
+    "detail": [
+      {
+        "run": "A-postgres-down-2min-cfg4-20261029-175525",
+        "deadLetters": 188,
+        "sent": 1800,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 13.9,
+        "secondsWithNoCompletion": 57,
+        "secondsWithBacklog": 86
+      },
+      {
+        "run": "B-postgres-slow-15s-cfg4-20261029-175943",
+        "deadLetters": 202,
+        "sent": 1800,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 12.2,
+        "secondsWithNoCompletion": 64,
+        "secondsWithBacklog": 95
+      },
+      {
+        "run": "C-api-errors-20pct-20261026-231751",
+        "deadLetters": 119,
+        "sent": 1800,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 25.3,
+        "secondsWithNoCompletion": 19,
+        "secondsWithBacklog": 44
+      },
+      {
+        "run": "C-api-errors-20pct-cfg2a-20261027-224607",
+        "deadLetters": 205,
+        "sent": 1796,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 15.9,
+        "secondsWithNoCompletion": 21,
+        "secondsWithBacklog": 34
+      },
+      {
+        "run": "C-api-errors-20pct-cfg2b-20261027-225816",
+        "deadLetters": 233,
+        "sent": 1768,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 15.3,
+        "secondsWithNoCompletion": 38,
+        "secondsWithBacklog": 62
+      },
+      {
+        "run": "C-api-errors-20pct-cfg5-20261029-184102",
+        "deadLetters": 78,
+        "sent": 1800,
+        "failedDeliveriesAfterFault": 0,
+        "completedPerSecond": 24.4,
+        "secondsWithNoCompletion": 18,
+        "secondsWithBacklog": 40
+      }
+    ]
+  },
+  "links": [
+    {
+      "id": "C01",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C02",
+      "fixedIn": null
+    },
+    {
+      "id": "C03",
+      "fixedIn": null
+    },
+    {
+      "id": "C04",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C05",
+      "fixedIn": null
+    },
+    {
+      "id": "C06",
+      "fixedIn": null
+    },
+    {
+      "id": "C07",
+      "fixedIn": null
+    },
+    {
+      "id": "C08",
+      "fixedIn": null
+    },
+    {
+      "id": "C09",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C10",
+      "fixedIn": null
+    },
+    {
+      "id": "C11",
+      "fixedIn": null
+    },
+    {
+      "id": "C12",
+      "fixedIn": null
+    },
+    {
+      "id": "C13",
+      "fixedIn": null,
+      "seenIn": "96b6847",
+      "note": "The fault A run that shows it."
+    },
+    {
+      "id": "C14",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C15",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C16",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C17",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C18",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C19",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C20",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C21",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C22",
+      "fixedIn": "96b6847"
+    },
+    {
+      "id": "C23",
+      "fixedIn": null
+    },
+    {
+      "id": "C24",
+      "fixedIn": null,
+      "seenIn": "96b6847",
+      "note": "The fault C run with the 119 dead letters."
+    },
+    {
+      "id": "C25",
+      "fixedIn": null,
+      "seenIn": "bca8c05",
+      "note": "The README now lists three switches as read at startup, but still says elsewhere that the Worker's switches can change at runtime."
+    },
+    {
+      "id": "C26",
+      "fixedIn": null
+    },
+    {
+      "id": "C27",
+      "fixedIn": "e5c7ed0"
+    },
+    {
+      "id": "C28",
+      "fixedIn": null
+    },
+    {
+      "id": "C29",
+      "fixedIn": null,
+      "seenIn": "0297bf3",
+      "note": "The trace image."
+    },
+    {
+      "id": "C30",
+      "fixedIn": null
+    },
+    {
+      "id": "C31",
+      "fixedIn": null,
+      "seenIn": "0297bf3",
+      "note": "The fault D runs on a real namespace."
+    },
+    {
+      "id": "C32",
+      "fixedIn": null,
+      "seenIn": "0297bf3",
+      "note": "The chart that shows dead letters over time."
+    },
+    {
+      "id": "C33",
+      "fixedIn": null,
+      "seenIn": "bca8c05",
+      "note": "The README says recovery is about 4.6 times longer on a real namespace."
+    },
+    {
+      "id": "C34",
+      "fixedIn": null
+    },
+    {
+      "id": "C35",
+      "fixedIn": null,
+      "seenIn": "2d2a413",
+      "note": "The chain diagram, drawn as a component. The other charts are in 42cf4b0, 2da0bc1 and 0297bf3."
+    },
+    {
+      "id": "C36",
+      "fixedIn": null
+    },
+    {
+      "id": "C37",
+      "fixedIn": null
+    },
+    {
+      "id": "C38",
+      "fixedIn": null
+    },
+    {
+      "id": "C39",
+      "fixedIn": null
+    },
+    {
+      "id": "C40",
+      "fixedIn": null
+    },
+    {
+      "id": "C41",
+      "fixedIn": null
+    },
+    {
+      "id": "C42",
+      "fixedIn": null
+    }
+  ]
+}

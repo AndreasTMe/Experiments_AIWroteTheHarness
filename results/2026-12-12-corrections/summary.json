@@ -27,7 +27,7 @@
     "2026-11-01": 7
   },
   "notFixed": 3,
-  "withCommit": 11,
+  "withCommit": 13,
   "byKind": {
     "other": 9,
     "wrong count": 9,
@@ -54,30 +54,31 @@
     "my mistake, found by me": 0
   },
   "wouldReachPost": {
-    "no": 22,
-    "yes": 19,
+    "no": 25,
+    "yes": 16,
     "unsure": 1
   },
   "wouldReachPostAs": {
-    "result": 13,
+    "result": 10,
     "estimate": 6
   },
-  "claimOnly": 7,
+  "claimOnly": 8,
+  "draftOnly": 3,
   "caughtAndReach": {
     "arithmetic": {
       "total": 10,
-      "yes": 8,
-      "result": 4
+      "yes": 7,
+      "result": 3
     },
     "probe": {
       "total": 8,
-      "yes": 5,
-      "result": 4
+      "yes": 6,
+      "result": 5
     },
     "read-back": {
       "total": 11,
-      "yes": 5,
-      "result": 5
+      "yes": 2,
+      "result": 2
     },
     "reading code": {
       "total": 13,
@@ -99,7 +100,7 @@
       "reading code": 10,
       "accident": 0
     },
-    "wouldReachPost": 13
+    "wouldReachPost": 9
   },
   "arithmetic": {
     "sumsCheckedBeforeARun": [
