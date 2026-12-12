@@ -20,8 +20,8 @@ text is copied here.
 
 Claude Code's JSONL files, in
 `%USERPROFILE%\.claude\projects\D--Projects-Experiments-01-retries-all-the-way-down\`. First and last are the dates of
-the earliest and latest `timestamp` in each file, in UTC. The files' modified dates are later than that for some of them, so they
-aren't used. Every line in every file parsed as JSON.
+the earliest and latest `timestamp` in each file, in UTC. The files' modified dates are later than that for some of
+them, so they aren't used. Every line in every file parsed as JSON.
 
 The files are named by session id, which isn't published. The labels below stand in for the ids here and in `results/`:
 `S1` to `S4` are the sessions, and `S2-A1` is the first subagent of `S2`.
@@ -40,6 +40,7 @@ The files are named by session id, which isn't published. The labels below stand
 - **The sessions overlap.** 124 of the 150 records with a `uuid` in `S1` are also in `S2`, and 57 in `S3` are also in
   `S2`. Turns and corrections must be counted once per `uuid`, not once per file.
 - **The dates don't match the commits.** The transcripts start a day before the first commit and run to 2026-11-27,
-  almost four weeks after the last one. What the later part covers isn't known until it's read.
+  almost four weeks after the last one. The later part is small: 3 of my 179 messages came after 2026-11-01, and no
+  file was edited with the edit tools after that date.
 - **These are only the sessions started in #1's folder.** The post was written in the website's repo, which has its own
   transcripts. They aren't a source here, and haven't been opened.
