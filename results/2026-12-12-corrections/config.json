@@ -9,5 +9,28 @@
     "Compile errors and editing slips the agent fixed before it reported the work",
     "Differences nobody explained"
   ],
-  "commit": "The commit in #1 that holds the fix. Blank when the fix was to text that isn't in that repo, when nothing was changed, or when the history doesn't show it. Everything up to the baseline was squashed into 96b6847, which is dated 2026-10-23, so its date can be earlier than the correction's."
+  "commit": "The commit in #1 that holds the fix. Blank when the fix was to text that isn't in that repo, when nothing was changed, or when the history doesn't show it. Everything up to the baseline was squashed into 96b6847, which is dated 2026-10-23, so its date can be earlier than the correction's.",
+  "classification": {
+    "method": "Classified by Claude (Opus 5.5) after rereading the turns behind each row and the published post. Not reviewed by me yet.",
+    "kind": [
+      "default assumed",
+      "setting not applied",
+      "wrong count",
+      "environment quirk",
+      "wrong number in the write-up",
+      "other"
+    ],
+    "caught_by": {
+      "arithmetic": "A number disagreed with one worked out beforehand, or a sum or two counts didn't agree. It covers sums checked before any run, not just runs against estimates.",
+      "probe": "Something was run to find out: a test, a rehearsal, a rerun or a planned run on a real namespace.",
+      "read-back": "A claim was compared with what was recorded: the result files, the trace or the screenshot.",
+      "reading code": "Reading code, notes or documents, or thinking them through, without running anything.",
+      "accident": "Noticed by chance. No row fits: each was found while looking at the thing that was wrong, or at something that depends on it."
+    },
+    "oneCausePerRow": "Where several things helped, caught_by is the one that first showed something was wrong.",
+    "found_by": "Who first pointed it out.",
+    "whose": "Who made the mistake. 'me' covers my paper estimates and my plan for the post; the rest is AI, including text it drafted and behaviour of a tool it had taken for granted.",
+    "would_reach_post": "Whether a number in the published post would be different if nobody had caught it. 'Claim only' rows would have put a wrong sentence in the post, not a wrong number, so they count as no.",
+    "published": "The number in the post. 'Result' is a measurement; 'Estimate' is in the paper predictions."
+  }
 }

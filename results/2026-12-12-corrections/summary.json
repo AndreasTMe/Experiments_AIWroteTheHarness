@@ -27,5 +27,96 @@
     "2026-11-01": 7
   },
   "notFixed": 3,
-  "withCommit": 11
+  "withCommit": 11,
+  "byKind": {
+    "other": 9,
+    "wrong count": 9,
+    "wrong number in the write-up": 9,
+    "default assumed": 8,
+    "environment quirk": 5,
+    "setting not applied": 2
+  },
+  "byCaught": {
+    "arithmetic": 10,
+    "probe": 8,
+    "read-back": 11,
+    "reading code": 13,
+    "accident": 0
+  },
+  "byWhose": {
+    "AI": 33,
+    "me": 9
+  },
+  "foundByAndWhose": {
+    "AI mistake, found by AI": 28,
+    "AI mistake, found by me": 5,
+    "my mistake, found by AI": 9,
+    "my mistake, found by me": 0
+  },
+  "wouldReachPost": {
+    "no": 22,
+    "yes": 19,
+    "unsure": 1
+  },
+  "wouldReachPostAs": {
+    "result": 13,
+    "estimate": 6
+  },
+  "claimOnly": 7,
+  "caughtAndReach": {
+    "arithmetic": {
+      "total": 10,
+      "yes": 8,
+      "result": 4
+    },
+    "probe": {
+      "total": 8,
+      "yes": 5,
+      "result": 4
+    },
+    "read-back": {
+      "total": 11,
+      "yes": 5,
+      "result": 5
+    },
+    "reading code": {
+      "total": 13,
+      "yes": 1,
+      "result": 0
+    },
+    "accident": {
+      "total": 0,
+      "yes": 0,
+      "result": 0
+    }
+  },
+  "aiMistakes": {
+    "total": 33,
+    "byCaught": {
+      "arithmetic": 6,
+      "probe": 6,
+      "read-back": 11,
+      "reading code": 10,
+      "accident": 0
+    },
+    "wouldReachPost": 13
+  },
+  "arithmetic": {
+    "sumsCheckedBeforeARun": [
+      "C05",
+      "C07",
+      "C08",
+      "C09",
+      "C11"
+    ],
+    "runAgainstPaperEstimate": [
+      "C13",
+      "C24"
+    ],
+    "countsThatDisagreed": [
+      "C18",
+      "C19",
+      "C26"
+    ]
+  }
 }
