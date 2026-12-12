@@ -1,5 +1,5 @@
 {
-  "corrections": 42,
+  "corrections": 45,
   "byArea": {
     "API": 1,
     "charts": 1,
@@ -9,52 +9,54 @@
     "producer": 1,
     "runner": 3,
     "worker": 2,
-    "write-up": 22
+    "write-up": 25
   },
   "bySession": {
     "S2": 9,
-    "S3": 33
+    "S3": 35,
+    "none": 1
   },
   "byDate": {
     "2026-10-22": 1,
     "2026-10-23": 3,
-    "2026-10-24": 8,
-    "2026-10-25": 11,
+    "2026-10-24": 9,
+    "2026-10-25": 12,
     "2026-10-26": 1,
     "2026-10-28": 1,
     "2026-10-30": 2,
     "2026-10-31": 8,
-    "2026-11-01": 7
+    "2026-11-01": 7,
+    "2026-12-12": 1
   },
-  "notFixed": 3,
+  "notFixed": 4,
   "withCommit": 13,
   "byKind": {
-    "other": 9,
-    "wrong count": 9,
+    "wrong count": 11,
+    "other": 10,
     "wrong number in the write-up": 9,
     "default assumed": 8,
     "environment quirk": 5,
     "setting not applied": 2
   },
   "byCaught": {
-    "arithmetic": 10,
+    "arithmetic": 12,
     "probe": 8,
-    "read-back": 11,
+    "read-back": 12,
     "reading code": 13,
     "accident": 0
   },
   "byWhose": {
-    "AI": 33,
-    "me": 9
+    "AI": 35,
+    "me": 10
   },
   "foundByAndWhose": {
-    "AI mistake, found by AI": 28,
+    "AI mistake, found by AI": 30,
     "AI mistake, found by me": 5,
-    "my mistake, found by AI": 9,
+    "my mistake, found by AI": 10,
     "my mistake, found by me": 0
   },
   "wouldReachPost": {
-    "no": 25,
+    "no": 28,
     "yes": 16,
     "unsure": 1
   },
@@ -63,10 +65,10 @@
     "estimate": 6
   },
   "claimOnly": 8,
-  "draftOnly": 3,
+  "draftOnly": 4,
   "caughtAndReach": {
     "arithmetic": {
-      "total": 10,
+      "total": 12,
       "yes": 7,
       "result": 3
     },
@@ -76,7 +78,7 @@
       "result": 5
     },
     "read-back": {
-      "total": 11,
+      "total": 12,
       "yes": 2,
       "result": 2
     },
@@ -92,11 +94,11 @@
     }
   },
   "aiMistakes": {
-    "total": 33,
+    "total": 35,
     "byCaught": {
-      "arithmetic": 6,
+      "arithmetic": 7,
       "probe": 6,
-      "read-back": 11,
+      "read-back": 12,
       "reading code": 10,
       "accident": 0
     },
@@ -108,11 +110,13 @@
       "C07",
       "C08",
       "C09",
-      "C11"
+      "C11",
+      "C43"
     ],
     "runAgainstPaperEstimate": [
       "C13",
-      "C24"
+      "C24",
+      "C44"
     ],
     "countsThatDisagreed": [
       "C18",

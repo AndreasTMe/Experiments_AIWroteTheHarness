@@ -1,12 +1,12 @@
 {
-  "corrections": 42,
+  "corrections": 45,
   "fixedInACommit": 13,
   "fixedByCommit": {
     "96b6847": 12,
     "e5c7ed0": 1
   },
-  "seenInACommitOnly": 8,
-  "noCommit": 21,
+  "seenInACommitOnly": 10,
+  "noCommit": 22,
   "estimateMisses": [
     {
       "n": 1,
@@ -34,7 +34,8 @@
       "measured": "30.9 s on the emulator, 144 s and 143.2 s on a real namespace",
       "cause": "estimate on the emulator, unexplained on the real namespace",
       "corrections": [
-        "C33"
+        "C33",
+        "C44"
       ],
       "why": "It follows from the drain rate in row 5. With the emulator's measured rate the same sum gives about 31 s."
     },
@@ -55,7 +56,8 @@
       "measured": "48 to 49/s on the emulator, 10 to 11/s on a real namespace",
       "cause": "estimate on the emulator, unexplained on the real namespace",
       "corrections": [
-        "C33"
+        "C33",
+        "C44"
       ],
       "why": "It was a guess. Nobody measured why the real namespace is slower."
     },
@@ -64,33 +66,41 @@
       "estimate": "a longer outage dead-letters everything that arrived during it (from the first plan)",
       "measured": "1 dead letter after 5 minutes, 4 after 20",
       "cause": "estimate",
-      "corrections": [],
-      "why": "Only the held message is redelivered. The rest wait, and their delivery count stays the same. Changed when the estimates were written, but not in the list."
+      "corrections": [
+        "C43"
+      ],
+      "why": "Only the held message is redelivered. The rest wait, and their delivery count stays the same. Changed when the estimates were written."
     }
   ],
   "notMatched": [
     {
       "where": "#1's notes and the draft in its folder",
       "type": "wrong explanation",
-      "status": "new, found in this cross-check",
+      "status": "new, found in this cross-check and added as C45",
       "what": "They say recovery with the tuned breaker alone took three times longer (89.9 s and 99.9 s against 30.9 s) because each fast failure uses up 10 deliveries. No delivery failed after the fault was removed. The Worker kept stopping for seconds at a time instead, and so did every other emulator run with 78 or more dead letters, and no run with 4 or fewer. The Runner peeks the dead-letter queue every second, and peeking the main queue slowed the Worker before (C20), so it's the likely cause, but no run tests it. The website's version of the post doesn't give this explanation."
     },
     {
       "where": "the post, row 6 above",
       "type": "estimate",
-      "status": "not in the list",
+      "status": "added as C43",
       "what": "The first plan expected a long outage to dead-letter everything that arrived during it."
     },
     {
       "where": "the post, rows 3 and 5 above",
       "type": "estimate",
-      "status": "not in the list",
+      "status": "added as C44",
       "what": "The guessed drain rate, and the recovery time worked out from it. C33 covers only the gap between the emulator and the real namespace."
+    },
+    {
+      "where": "docs/estimates.md in this repo",
+      "type": "not a mistake",
+      "status": "left out",
+      "what": "It counts the emulator's sample MaxDeliveryCount of 3 as a known correction. The plan warned about it before any code was written, and the AppHost never used the sample config, so nothing had to be corrected."
     },
     {
       "where": "docs/defaults.md",
       "type": "out of date",
-      "status": "not in the list",
+      "status": "left out",
       "what": "It still says the emulator was never compared with a real namespace. Six runs on 2026-10-31 did that."
     },
     {
@@ -381,6 +391,22 @@
     {
       "id": "C42",
       "fixedIn": null
+    },
+    {
+      "id": "C43",
+      "fixedIn": null
+    },
+    {
+      "id": "C44",
+      "fixedIn": null,
+      "seenIn": "96b6847",
+      "note": "The fault A run that shows it."
+    },
+    {
+      "id": "C45",
+      "fixedIn": null,
+      "seenIn": "e3b26f2",
+      "note": "The runs with the tuned breaker, which stall."
     }
   ]
 }
