@@ -11,7 +11,7 @@
   ],
   "commit": "The commit in #1 that holds the fix. Blank when the fix was to text that isn't in that repo, when nothing was changed, or when the history doesn't show it. Everything up to the baseline was squashed into 96b6847, which is dated 2026-10-23, so its date can be earlier than the correction's.",
   "classification": {
-    "method": "Classified by Claude (Opus 5.5) after rereading the turns behind each row. The numbers were checked against the website's version of the post (pubDate 2026-12-07), not the older draft in #1's folder. I settled the open questions, such as whose mistakes C17 and C22 were, whether C16 or C18 was chance, and which rows to add, by taking Claude's suggestions. I haven't checked every row myself.",
+    "method": "Classified by Claude (Opus 5.5) after rereading the turns behind each row. The numbers were checked against the website's version of the post (pubDate 2026-12-07), not the older draft in #1's folder. I settled the open questions, such as whose mistakes C17 and C22 were, whether C16 or C18 was chance, and which rows to add, by taking Claude's suggestions. I checked every row myself.",
     "kind": [
       "default assumed",
       "setting not applied",

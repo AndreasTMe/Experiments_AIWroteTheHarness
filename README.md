@@ -9,8 +9,8 @@ This repo holds the list of those mistakes, 45 of them, with how each was caught
 number in the published post. The list was made from the Claude Code transcripts of the work. The transcripts themselves
 are not here: only counts, dates, categories and summaries.
 
-**Status:** Claude made and classified the list. I settled the questions it left open by taking its suggestions, but I
-haven't checked every row myself.
+**Status:** Claude made and classified the list. I settled the questions it left open by taking its suggestions, and I
+checked every row myself.
 
 ## Results
 
