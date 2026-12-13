@@ -1,4 +1,4 @@
-# B1: Letting AI write the experiment harness
+# Letting AI write the experiment harness
 
 Claude Code wrote almost all of the harness for
 [Retries all the way down](https://github.com/AndreasTMe/Experiments_RetriesAllTheWayDown). Of the mistakes made along
